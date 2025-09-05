@@ -1,0 +1,62 @@
+# SmartWaterApp Startup Guide
+
+This guide provides step-by-step instructions to start both the frontend (React Native) and backend (Node.js) components of the SmartWaterApp, including Docker for the database, Node.js setup, and Android frontend launch.
+
+## Prerequisites
+- Node.js (version 20 or higher) installed
+- Docker and Docker Compose installed
+- Android Studio installed with Android SDK and emulator set up (for Android frontend)
+- Git (for cloning if needed)
+
+## Backend Startup Steps
+
+### 1. Navigate to Backend Directory
+cd smart-water-backend
+
+### 2. Install Dependencies
+npm install
+
+### 3. Start MongoDB Database
+Use Docker Compose to start the MongoDB service:
+docker-compose up -d
+
+This will start MongoDB on port 27017.
+
+### 4. Start Backend Server
+For development mode:
+npm run dev
+
+The backend will start on the configured port (check src/index.ts for port configuration, typically 3000 or similar).
+
+## Frontend Startup Steps
+
+### 1. Navigate to Frontend Directory (Root)
+cd /d/SmartWaterApp  (or your project root)
+
+### 2. Install Dependencies
+npm install
+
+### 3. Start Metro Bundler
+npm start
+
+This starts the Metro development server. Keep this terminal running.
+
+### 4. Run Android App
+Open a new terminal and run:
+npm run android
+
+This will build and launch the app on the connected Android device or emulator.
+
+## Full Startup Sequence
+
+1. Start MongoDB: `cd smart-water-backend && docker-compose up -d`
+2. Start Backend: `cd smart-water-backend && npm install && npm run dev`
+3. Start Frontend Metro: `cd /d/SmartWaterApp && npm install && npm start`
+4. Start Android App: `npm run android` (in a new terminal)
+
+## Additional Notes
+- Ensure the backend is running before starting the frontend, as the app connects to the API.
+- For iOS, use `npm run ios` instead of `npm run android` (requires macOS and Xcode).
+- If you encounter issues, check the console logs for errors.
+- The backend uses TypeScript, so changes will be compiled automatically in dev mode.
+- To stop Docker services: `cd smart-water-backend && docker-compose down`
